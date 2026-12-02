@@ -35,8 +35,9 @@ public class CustomerQueryController {
         return customerWebMapper.toCustomerResponse(result);
     }
 
+    // Served from Redis after the first call (see CustomerRepositoryAdapter.findByIdWithCache)
     @GetMapping("/{customerId}")
-    public CustomerResponse getById(@PathVariable UUID customerId) {
+    public CustomerResponse getByIdWithCache(@PathVariable UUID customerId) {
         CustomerResult result = getCustomerByIdUseCase.execute(new GetCustomerByIdQuery(customerId));
         return customerWebMapper.customerResultToCustomerResponse(result);
     }

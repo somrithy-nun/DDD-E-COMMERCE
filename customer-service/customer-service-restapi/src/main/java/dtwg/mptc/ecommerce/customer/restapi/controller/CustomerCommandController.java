@@ -3,9 +3,11 @@ package dtwg.mptc.ecommerce.customer.restapi.controller;
 
 import dtwg.mptc.ecommerce.customer.domain.dto.CreateCustomerResult;
 import dtwg.mptc.ecommerce.customer.domain.dto.DeactivateCustomerCommand;
+import dtwg.mptc.ecommerce.customer.domain.dto.DeleteCustomerCommand;
 import dtwg.mptc.ecommerce.customer.domain.dto.UpdateCustomerResult;
 import dtwg.mptc.ecommerce.customer.domain.usecase.CreateCustomerUseCase;
 import dtwg.mptc.ecommerce.customer.domain.usecase.DeactivateCustomerUseCase;
+import dtwg.mptc.ecommerce.customer.domain.usecase.DeleteCustomerUseCase;
 import dtwg.mptc.ecommerce.customer.domain.usecase.UpdateCustomerUseCase;
 import dtwg.mptc.ecommerce.customer.restapi.dto.CustomerCreateRequest;
 import dtwg.mptc.ecommerce.customer.restapi.dto.CustomerCreateResponse;
@@ -27,6 +29,7 @@ public class CustomerCommandController {
     private final CreateCustomerUseCase createCustomerUseCase;
     private final UpdateCustomerUseCase updateCustomerUseCase;
     private final DeactivateCustomerUseCase deactivateCustomerUseCase;
+    private final DeleteCustomerUseCase deleteCustomerUseCase;
     private final CustomerWebMapper customerWebMapper;
 
     @PostMapping
@@ -51,6 +54,12 @@ public class CustomerCommandController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deactivateCustomer(@PathVariable UUID customerId){
         deactivateCustomerUseCase.execute(new DeactivateCustomerCommand(customerId));
+    }
+
+    @DeleteMapping("/{customerId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteCustomerById(@PathVariable UUID customerId){
+        deleteCustomerUseCase.execute(new DeleteCustomerCommand(customerId));
     }
 
 }

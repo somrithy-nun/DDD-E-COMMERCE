@@ -1,5 +1,6 @@
 package dtwg.mptc.ecommerce.customer.domain.usecase;
 
+import dtwg.mptc.ecommerce.customer.domain.dto.CustomerResult;
 import dtwg.mptc.ecommerce.customer.domain.dto.UpdateCustomerCommand;
 import dtwg.mptc.ecommerce.customer.domain.dto.UpdateCustomerResult;
 import dtwg.mptc.ecommerce.customer.domain.exception.CustomerAlreadyExistsException;
@@ -46,10 +47,10 @@ public class UpdateCustomerUseCase {
                 updateCustomerCommand.givenName(),
                 newEmail,
                 customerDataMapper.toPhoneNumber(updateCustomerCommand.phoneNumber()));
-        Customer savedCustomer = customerRepository.save(customer);
+        CustomerResult savedCustomer = customerRepository.save(customer);
 
         log.info("Customer updated with id: {} at {}",
-                savedCustomer.getId().value(), customerUpdatedEvent.getUpdatedAt());
-        return new UpdateCustomerResult(savedCustomer.getId().value());
+                savedCustomer.id(), customerUpdatedEvent.getUpdatedAt());
+        return new UpdateCustomerResult(savedCustomer.id());
     }
 }

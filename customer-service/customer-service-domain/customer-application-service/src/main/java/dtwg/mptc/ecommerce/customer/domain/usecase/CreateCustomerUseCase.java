@@ -5,6 +5,7 @@ import dtwg.mptc.ecommerce.customer.client.exception.UserServiceUnavailableExcep
 import dtwg.mptc.ecommerce.customer.client.feign.UserFeignClient;
 import dtwg.mptc.ecommerce.customer.domain.dto.CreateCustomerCommand;
 import dtwg.mptc.ecommerce.customer.domain.dto.CreateCustomerResult;
+import dtwg.mptc.ecommerce.customer.domain.dto.CustomerResult;
 import dtwg.mptc.ecommerce.customer.domain.exception.CustomerAlreadyExistsException;
 import dtwg.mptc.ecommerce.customer.domain.mapper.CustomerDataMapper;
 import dtwg.mptc.ecommerce.customer.domain.port.output.CustomerRepository;
@@ -55,11 +56,11 @@ public class CreateCustomerUseCase {
 
         CustomerCreatedEvent customerCreatedEvent = customerDomainService.validateAndInitiateCustomer(customer);
 
-        Customer savedCustomer = customerRepository.save(customer);
+        CustomerResult savedCustomer = customerRepository.save(customer);
 
         log.info("Customer created with id: {} at {}",
-                savedCustomer.getId().value(), customerCreatedEvent.getCreatedAt());
+                savedCustomer.id(), customerCreatedEvent.getCreatedAt());
 
-        return new CreateCustomerResult(savedCustomer.getId().value());
+        return new CreateCustomerResult(savedCustomer.id());
     }
 }
