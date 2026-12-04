@@ -13,6 +13,10 @@
     <dependencies>
         <dependency>
             <groupId>dtwg.mptc</groupId>
+            <artifactId>common-rocketmq</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>dtwg.mptc</groupId>
             <artifactId>order-application-service</artifactId>
         </dependency>
     </dependencies>

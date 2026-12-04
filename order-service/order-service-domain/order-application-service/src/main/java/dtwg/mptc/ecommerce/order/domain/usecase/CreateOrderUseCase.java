@@ -12,9 +12,10 @@ import dtwg.mptc.ecommerce.business.domain.valueobject.Money;
 import dtwg.mptc.ecommerce.business.domain.valueobject.ProductId;
 import dtwg.mptc.ecommerce.order.domain.dto.CreateOrderCommand;
 import dtwg.mptc.ecommerce.order.domain.dto.CreateOrderResult;
-import dtwg.mptc.ecommerce.order.domain.port.output.BusinessRepository;
-import dtwg.mptc.ecommerce.order.domain.port.output.CustomerRepository;
-import dtwg.mptc.ecommerce.order.domain.port.output.OrderRepository;
+import dtwg.mptc.ecommerce.order.domain.port.output.publisher.OrderCreatedMessagePublisher;
+import dtwg.mptc.ecommerce.order.domain.port.output.repository.BusinessRepository;
+import dtwg.mptc.ecommerce.order.domain.port.output.repository.CustomerRepository;
+import dtwg.mptc.ecommerce.order.domain.port.output.repository.OrderRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
@@ -33,6 +34,8 @@ public class CreateOrderUseCase {
     private  final OrderRepository orderRepository;
     private  final CustomerRepository customerRepository;
     private  final BusinessRepository businessRepository;
+
+    private final OrderCreatedMessagePublisher orderCreatedMessagePublisher;
 
     public CreateOrderResult execute(CreateOrderCommand createOrderCommand) {
         log.info("Execute CreateOrderUseCase : {}", createOrderCommand);
@@ -69,6 +72,10 @@ public class CreateOrderUseCase {
         if (savedOrder == null){
             throw new OrderDomainException("could not save order into database");
         }
+
+        // Publish order created event
+        orderCreatedMessagePublisher.publish(orderCreatedEvent);
+
         return new CreateOrderResult(savedOrder.getId().value());
     }
 

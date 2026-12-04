@@ -39,3 +39,10 @@ spring:
       resourceserver:
         jwt:
           issuer-uri: https://sso.dtwg.dev/realms/ecommerce
+
+# order-service-messaging pulls in common-rocketmq, whose RocketMQProducerImpl
+# needs a RocketMQTemplate; that bean is only created when name-server is set
+rocketmq:
+  name-server: 127.0.0.1:9876
+  producer:
+    group: ${spring.application.name}-group
