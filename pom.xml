@@ -123,6 +123,11 @@
                 <artifactId>payment-service-persistence</artifactId>
                 <version>${project.version}</version>
             </dependency>
+            <dependency>
+                <groupId>dtwg.mptc</groupId>
+                <artifactId>payment-service-messaging</artifactId>
+                <version>${project.version}</version>
+            </dependency>
 
             <dependency>
                 <groupId>dtwg.mptc</groupId>
