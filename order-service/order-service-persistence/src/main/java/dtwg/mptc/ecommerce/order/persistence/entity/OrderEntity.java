@@ -31,7 +31,7 @@ public class OrderEntity {
 
     private BigDecimal price;
 
-    @OneToMany(mappedBy = "order",cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     private List<OrderItemEntity> items;
 
     private  UUID trackingId;
@@ -39,6 +39,8 @@ public class OrderEntity {
     @Enumerated(EnumType.STRING)
     private OrderStatus orderStatus;
 
+    // several failure messages are joined with "," and easily exceed the default 255
+    @Column(length = 2000)
     private String failureMessages;
 
 

@@ -77,7 +77,8 @@ spring:
       client:
         provider:
           keycloak:
-            issuer-uri: https://sso.dtwg.dev/realms/ecommerce
+            # local Keycloak (Infrastructure/keycloak); remote was https://sso.dtwg.dev/realms/ecommerce
+            issuer-uri: http://localhost:8180/realms/ecommerce
         registration:
           ecommerce-postman:
             provider: keycloak

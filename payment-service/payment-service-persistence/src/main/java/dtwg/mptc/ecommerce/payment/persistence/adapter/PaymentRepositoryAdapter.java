@@ -8,6 +8,9 @@ import dtwg.mptc.ecommerce.payment.persistence.repository.PaymentJpaRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
+import java.util.Optional;
+import java.util.UUID;
+
 @Repository
 @RequiredArgsConstructor
 public class PaymentRepositoryAdapter implements PaymentRepository {
@@ -15,9 +18,15 @@ public class PaymentRepositoryAdapter implements PaymentRepository {
   private final PaymentPersistenceMapper paymentPersistenceMapper;
 
   @Override
-  public Payment savePayment(Payment payment) {
+  public Payment save(Payment payment) {
     PaymentEntity paymentEntity = paymentPersistenceMapper.paymentToPaymentEntity(payment);
     PaymentEntity savedPaymentEntity = paymentJpaRepository.save(paymentEntity);
     return paymentPersistenceMapper.paymentEntityToPayment(savedPaymentEntity);
+  }
+
+  @Override
+  public Optional<Payment> findByOrderId(UUID orderId) {
+    return paymentJpaRepository.findByOrderId(orderId)
+        .map(paymentPersistenceMapper::paymentEntityToPayment);
   }
 }

@@ -38,7 +38,8 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          issuer-uri: https://sso.dtwg.dev/realms/ecommerce
+          # local Keycloak (Infrastructure/keycloak); remote was https://sso.dtwg.dev/realms/ecommerce
+          issuer-uri: http://localhost:8180/realms/ecommerce
 
 # order-service-messaging pulls in common-rocketmq, whose RocketMQProducerImpl
 # needs a RocketMQTemplate; that bean is only created when name-server is set

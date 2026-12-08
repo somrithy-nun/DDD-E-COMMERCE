@@ -4,7 +4,6 @@ import dtwg.mptc.ecommerce.business.domain.entity.BaseEntity;
 import dtwg.mptc.ecommerce.business.domain.valueobject.CreditEntryId;
 import dtwg.mptc.ecommerce.business.domain.valueobject.CustomerId;
 import dtwg.mptc.ecommerce.business.domain.valueobject.Money;
-import dtwg.mptc.ecommerce.payment.domain.exception.PaymentDomainException;
 
 public class CreditEntry extends BaseEntity<CreditEntryId> {
 
@@ -21,22 +20,11 @@ public class CreditEntry extends BaseEntity<CreditEntryId> {
 
     // បន្ថែមលុយចូល credit
     public void addCreditAmount(Money amount) {
-        if (amount == null || !amount.isGreaterThanZero()) {
-            throw new PaymentDomainException("Credit amount to add must be greater than zero");
-        }
         totalCreditAmount = totalCreditAmount.add(amount);
     }
 
-    // ដកលុយចេញពី credit
+    // ដកលុយចេញពី credit (credit មិនគ្រប់ → PaymentDomainService បន្ថែម failure message)
     public void subtractCreditAmount(Money amount) {
-        if (amount == null || !amount.isGreaterThanZero()) {
-            throw new PaymentDomainException("Credit amount to subtract must be greater than zero");
-        }
-        // credit មិនគ្រប់ → មិនអនុញ្ញាតឱ្យដក
-        if (amount.isGreaterThan(totalCreditAmount)) {
-            throw new PaymentDomainException("Customer does not have enough credit. Credit: "
-                    + totalCreditAmount.getAmount() + ", price: " + amount.getAmount());
-        }
         totalCreditAmount = totalCreditAmount.subtract(amount);
     }
 

@@ -3,10 +3,10 @@ package dtwg.mptc.ecommerce.payment.domain.entity;
 
 import dtwg.mptc.ecommerce.business.domain.entity.AggregateRoot;
 import dtwg.mptc.ecommerce.business.domain.valueobject.*;
-import dtwg.mptc.ecommerce.payment.domain.exception.PaymentDomainException;
 
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
+import java.util.List;
 import java.util.UUID;
 
 public class Payment extends AggregateRoot<PaymentId> {
@@ -30,32 +30,19 @@ public class Payment extends AggregateRoot<PaymentId> {
     return new Builder();
   }
 
-  public void validatePayment() {
-    if (orderId == null || customerId == null) {
-      throw new PaymentDomainException("Order id and customer id must be present for a payment");
-    }
-
-    if (price == null || !price.isGreaterThanZero()) {
-      throw new PaymentDomainException("Payment price must be greater than zero");
-    }
-  }
-
   public void initializePayment() {
-    if (super.getId() != null || paymentStatus != null) {
-      throw new PaymentDomainException("Payment is not in correct status for initialization");
-    }
-
     setId(new PaymentId(UUID.randomUUID()));
     createdAt = ZonedDateTime.now(ZoneId.of("UTC"));
-    paymentStatus = PaymentStatus.PENDING;
   }
 
-  public void updateStatus(PaymentStatus newPaymentStatus) {
-    if (paymentStatus != PaymentStatus.PENDING) {
-      throw new PaymentDomainException("Payment is not in correct state for status update");
+  public void validatePayment(List<String> failureMessages) {
+    if (price == null || !price.isGreaterThanZero()) {
+      failureMessages.add("Total price must be greater than zero!");
     }
+  }
 
-    paymentStatus = newPaymentStatus;
+  public void updateStatus(PaymentStatus paymentStatus) {
+    this.paymentStatus = paymentStatus;
   }
 
   public OrderId getOrderId() {

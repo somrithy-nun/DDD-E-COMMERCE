@@ -56,7 +56,6 @@ public class OrderDomainServiceImpl implements OrderDomainService{
 
     @Override
     public void cancelOrder(Order order, List<String> failureMessages) {
-        order.initCancel(failureMessages);
-
+        order.cancel(failureMessages);
     }
 }
