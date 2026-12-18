@@ -50,3 +50,43 @@ management:
     web:
       exposure:
         include: "*"
+  info:
+    env:
+      enabled: true
+  # Observability: traces and logs are pushed over OTLP (OpenTelemetry protocol)
+  opentelemetry:
+    resource-attributes:
+      service.name: ${spring.application.name}
+      deployment.environment: "development"
+    logging:
+      export:
+        otlp:
+          # logs -> Loki (its "write" container, published on host port 3102)
+          endpoint: http://localhost:3102/otlp/v1/logs
+          headers:
+            X-Scope-OrgID: tenant1   # Loki tenant, same one Grafana and Alloy use
+    tracing:
+      export:
+        otlp:
+          # traces -> Tempo
+          endpoint: http://localhost:4318/v1/traces
+  tracing:
+    sampling:
+      probability: 1.0   # trace every request (fine for development)
+  otlp:
+    metrics:
+      export:
+        # Tempo on port 4318 only accepts traces; metrics are scraped by Prometheus
+        # from /actuator/prometheus instead. Set to true if a collector accepts OTLP metrics.
+        enabled: false
+        url: http://localhost:4318/v1/metrics
+        step: 10s
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+logging:
+  pattern:
+    console: ${CONSOLE_LOG_PATTERN:%green(%d{HH:mm:ss.SSS}) %blue(%-5level) %red([%thread]) %yellow(%logger{15}) %magenta([traceId=%X{traceId:-},spanId=%X{spanId:-}]) - %cyan(%msg%n)}
+  level:
+    dtwg.mptc.ecommerce.user: DEBUG

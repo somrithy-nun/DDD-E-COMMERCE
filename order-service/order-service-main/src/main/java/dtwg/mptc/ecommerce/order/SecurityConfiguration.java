@@ -17,7 +17,7 @@ public class SecurityConfiguration {
 
 //  1.Endpoint  (secured , policy , permit )
 
-        http.authorizeHttpRequests(endpoint -> endpoint.requestMatchers("/nacos/config", "/v3/api-docs/**").permitAll().anyRequest().authenticated());
+        http.authorizeHttpRequests(endpoint -> endpoint.requestMatchers("/nacos/config", "/v3/api-docs/**", "/actuator/**").permitAll().anyRequest().authenticated());
 
 //  2.Stateless
         http.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS));

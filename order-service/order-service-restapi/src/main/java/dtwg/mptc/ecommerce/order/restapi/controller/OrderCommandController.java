@@ -3,10 +3,10 @@ package dtwg.mptc.ecommerce.order.restapi.controller;
 
 import dtwg.mptc.ecommerce.order.domain.dto.CreateOrderCommand;
 import dtwg.mptc.ecommerce.order.domain.dto.CreateOrderResult;
+import dtwg.mptc.ecommerce.order.domain.port.input.CreateOrderInputPort;
 import dtwg.mptc.ecommerce.order.restapi.dto.OrderCreateRequest;
 import dtwg.mptc.ecommerce.order.restapi.dto.OrderCreateResponse;
 import dtwg.mptc.ecommerce.order.restapi.mapper.OrderWebMapper;
-import dtwg.mptc.ecommerce.order.domain.usecase.CreateOrderUseCase;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 public class OrderCommandController {
 
-    private final CreateOrderUseCase createOrderUseCase;
+    private final CreateOrderInputPort createOrderInputPort;
     private  final OrderWebMapper orderWebMapper;
 
     @ResponseStatus(HttpStatus.CREATED)
@@ -28,7 +28,7 @@ public class OrderCommandController {
         CreateOrderCommand orderCommand = orderWebMapper
                 .orderCreateRequestToCreateOrderCommand(orderCreateRequest);
 
-        CreateOrderResult createOrderResult= createOrderUseCase.execute(orderCommand);
+        CreateOrderResult createOrderResult= createOrderInputPort.execute(orderCommand);
 
         return orderWebMapper.createOrderResultToOrderCreateResponse(createOrderResult);
     }

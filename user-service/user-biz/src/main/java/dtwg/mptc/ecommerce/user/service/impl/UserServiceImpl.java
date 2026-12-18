@@ -118,6 +118,9 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserResponse getById(String id) {
+
+        log.info("Get user by id: {}", id);
+
         UserEntity userEntity = userRepository
                 .findById(id)
                 .orElseThrow(() -> new UserNotFoundException(

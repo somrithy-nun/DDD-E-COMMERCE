@@ -65,4 +65,14 @@
     <properties>
     </properties>
 
+    <!-- Only the runnable module is repackaged into an executable jar -->
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+
 </project>
